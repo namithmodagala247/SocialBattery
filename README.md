@@ -2,56 +2,145 @@
 
 **Understand your social energy. Manage your interactions. Take control of your balance.**
 
-SocialBattery is a Java-based desktop application designed to help users understand and manage their social energy through interaction tracking and personalized battery insights.
+SocialBattery is a full-stack web application designed to help individuals understand, track, and manage their social energy through interaction tracking, personalized analytics, and intelligent insights.
+
+The platform allows users to monitor their social battery, record daily interactions, identify energy patterns, and make informed decisions about their social well-being.
 
 ## 📌 Project Overview
 
-SocialBattery aims to make users more aware of how their daily social interactions affect their energy levels. It provides a platform to track interactions, monitor social battery levels, and understand the impact of different activities.
+SocialBattery provides a centralized platform to understand how everyday social interactions influence personal energy levels.
+
+It combines a Spring Boot REST API backend with a React-based frontend and a PostgreSQL database to deliver a secure and interactive experience.
 
 ## 🎯 Problem Statement
 
-Social interactions can affect people differently. Some activities may increase energy, while others may leave people feeling mentally or emotionally drained.
+Social interactions affect individuals differently. Certain activities may improve energy levels, while others can cause mental or emotional exhaustion.
 
-However, people often lack a simple way to track these patterns and understand their personal social energy.
+However, people often lack a structured way to record these interactions, recognize patterns, and understand how their social activities influence their energy.
 
 ## 💡 Proposed Solution
 
-SocialBattery provides a digital platform where users can track their social interactions and monitor changes in their social battery.
+SocialBattery offers a digital platform that helps users:
 
-The application focuses on helping users recognize patterns, understand their energy levels, and make more informed decisions about their social activities.
+- Track their social interactions.
+- Monitor their social battery levels.
+- Analyze daily and historical energy patterns.
+- Compare the impact of different interactions.
+- Receive personalized recommendations and insights.
+- Manage their account and security settings.
 
 ## ✨ Key Features
 
-- **User Authentication:** User registration and login.
-- **Password Security:** Password hashing using BCrypt.
-- **Social Battery Tracking:** Monitor personal battery levels.
-- **Interaction Tracking:** Record social interactions and activities.
-- **Activity Impact Analysis:** Understand how different activities affect energy.
-- **Personalized Insights:** Explore individual interaction patterns.
+### 🔐 Authentication & Security
+- User registration and login.
+- JWT-based authentication.
+- BCrypt password hashing.
+- Secure password recovery.
+- Security question management.
+- Profile and password management.
+
+### 🔋 Social Battery Management
+- Monitor social battery levels.
+- Track battery history.
+- Compare battery levels across interactions.
+- View battery analytics.
+- Receive personalized recommendations.
+
+### 📊 Interaction Tracking & Insights
+- Record and manage social interactions.
+- Analyze interaction intensity and impact.
+- View daily interaction trends.
+- Explore personalized interaction insights.
+- Identify patterns in social energy levels.
+
+### 📈 Dashboard & Analytics
+- Personalized dashboard.
+- Battery statistics and history.
+- Daily trends and visual analytics.
+- Interaction insights and recommendations.
 
 ## 🛠️ Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| Java 21 | Core programming language |
-| JavaFX 21 | Desktop user interface |
-| FXML | UI layout |
-| MySQL | Database |
-| JDBC | Database connectivity |
+| Java | Backend programming |
+| Spring Boot | REST API development |
+| Spring Security | Application security |
+| Spring Data JPA | Database operations |
+| JWT | Authentication |
 | BCrypt | Password hashing |
-| Maven | Dependency and build management |
+| PostgreSQL | Database |
+| Neon | Cloud-hosted PostgreSQL |
+| React | Frontend development |
+| TypeScript | Type-safe frontend development |
+| Vite | Frontend build tool |
+| Tailwind CSS | UI styling |
+| Recharts | Data visualization |
+| Axios | API communication |
+| Maven | Backend build management |
+| Git & GitHub | Version control |
 
-## 🏗️ Project Structure
+## 🏗️ System Architecture
+
+SocialBattery follows a full-stack client-server architecture.
+
+```text
+          React Frontend
+          (TypeScript + Vite)
+                 |
+                 | HTTP / REST API
+                 | JWT Authentication
+                 |
+          Spring Boot Backend
+                 |
+       -----------------------
+       |          |          |
+   Controllers  Services  Security
+       |          |          |
+       -----------------------
+                 |
+          Spring Data JPA
+                 |
+          PostgreSQL
+             (Neon)
+```
+
+## 📂 Project Structure
 
 ```text
 SocialBattery/
 │
-├── src/
-│   └── main/
-│       ├── java/
-│       └── resources/
+├── backend/
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/SocialBattery/
+│   │   │   │   ├── config/
+│   │   │   │   ├── controller/
+│   │   │   │   ├── dto/
+│   │   │   │   ├── entity/
+│   │   │   │   ├── repository/
+│   │   │   │   ├── security/
+│   │   │   │   └── service/
+│   │   │   └── resources/
+│   │   └── test/
+│   ├── pom.xml
+│   ├── mvnw
+│   └── mvnw.cmd
 │
-├── pom.xml
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── hooks/
+│   │   ├── layouts/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   ├── types/
+│   │   └── utils/
+│   ├── package.json
+│   └── vite.config.ts
+│
 ├── .gitignore
 └── README.md
 ```
@@ -60,50 +149,114 @@ SocialBattery/
 
 ### Prerequisites
 
-- Java Development Kit (JDK) 21
-- Apache Maven
-- MySQL Server
-- Git
+- JDK 21 or compatible Java environment.
+- Node.js and npm.
+- PostgreSQL database (local or Neon).
+- Git.
 
 ### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/namithmodagala247/SocialBattery.git
-```
-
-### 2. Navigate to the Project
-
-```bash
 cd SocialBattery
 ```
 
-### 3. Configure the Database
+### 2. Configure Backend
 
-Make sure MySQL is running.
-
-Configure your database connection settings in the project's database configuration.
-
-### 4. Build the Project
+Navigate to the backend directory:
 
 ```bash
-mvn clean install
+cd backend
 ```
 
-### 5. Run the Application
+Configure the required environment variables:
+
+```text
+DB_USERNAME=your_database_username
+DB_PASSWORD=your_database_password
+JWT_SECRET=your_base64_encoded_secret
+```
+
+Ensure the database connection URL in `application.properties` points to your PostgreSQL database.
+
+**Important:** Never commit actual database credentials or JWT secrets to GitHub.
+
+Run the backend:
+
+Windows:
+
+```powershell
+.\mvnw.cmd spring-boot:run
+```
+
+Linux/macOS:
 
 ```bash
-mvn javafx:run
+./mvnw spring-boot:run
 ```
+
+Backend default address:
+
+```text
+http://localhost:8080
+```
+
+### 3. Configure Frontend
+
+Open another terminal:
+
+```bash
+cd frontend
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Frontend default address:
+
+```text
+http://localhost:5173
+```
+
+### 4. Build Frontend
+
+```bash
+npm run build
+```
+
+### 5. Run Backend Tests
+
+From the backend directory:
+
+```bash
+.\mvnw.cmd clean test
+```
+
+## 🔄 User Workflow
+
+1. Register a new account.
+2. Log in securely.
+3. Access the personalized dashboard.
+4. Record social interactions.
+5. Monitor social battery levels.
+6. Explore battery history and analytics.
+7. Analyze daily interaction trends.
+8. View personalized insights and recommendations.
+9. Manage profile and security settings.
 
 ## 🚀 Future Enhancements
 
-- Cloud-based database integration.
-- Email OTP-based password recovery.
-- Advanced social and emotional battery analytics.
-- Mood tracking and personalized recommendations.
-- Daily activity planner.
-- AI-powered insights and suggestions.
-- Improved user experience and interface.
+- AI-powered social energy predictions.
+- Advanced personalized recommendations.
+- Mood and emotional pattern tracking.
+- Calendar integration and activity planning.
+- Enhanced data visualization.
+- Mobile application support.
+- More advanced behavioral analytics.
 
 ## 👨‍💻 Developer
 
